@@ -24,7 +24,12 @@ async function loadPizzas() {
 
         const pizzas = await response.json();
 
-
+        if (pizzas.length ===0) {
+            const message = document.createElement("p");
+            message.textContent = "Aucune pizza disponible pour le moment.";
+            list.append(message);
+            return;
+        }
 
 
         pizzas.forEach(pizza => {
