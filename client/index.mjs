@@ -35,6 +35,7 @@ async function loadPizzas() {
         pizzas.forEach(pizza => {
             const column = document.createElement("div");
             column.className = "col-md-4";
+            column.dataset.ingredients = pizza.ingredients.join(" ").toLowerCase();
 
 
 
@@ -95,7 +96,15 @@ async function loadPizzas() {
     }
 }
 
+const search = document.getElementById("search");
 
+search.addEventListener("input",() => {
+    const mot = search.value.toLowerCase();
+    [...list.children].forEach(colonne=> {
+        const ingredients = colonne.dataset.ingredients || "";
+        colonne.hidden = !ingredients.includes(mot);
+    });
+});
 
 
 loadPizzas();
