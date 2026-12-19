@@ -97,14 +97,32 @@ async function loadPizzas() {
 }
 
 const search = document.getElementById("search");
+const compteur = document.getElementById("compteur");
 
+function mettreAjourCompteur() {
+    const visibles = [...list.children].filter(colonne =>
+        colonne.dataset.ingredients && !colonne.hidden
+    );
+    const n = visibles.length;
+
+    if (search.value === "") {
+        compteur.textContent = `${n} pizzas`
+    } else if (n ===  0){
+        compteur.textContent = "Aucune pizza trouvée";
+    } else if (n === 1) {
+        compteur.textContent = "1 pizza trouvée";
+    } else {
+        compteur.textContent = `${n} pizzas trouvées`;
+    }
+}
 search.addEventListener("input",() => {
     const mot = search.value.toLowerCase();
     [...list.children].forEach(colonne=> {
         const ingredients = colonne.dataset.ingredients || "";
         colonne.hidden = !ingredients.includes(mot);
     });
+    mettreAjourCompteur();
 });
 
 
-loadPizzas();
+loadPizzas().then(mettreAjourCompteur);
