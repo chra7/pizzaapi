@@ -70,7 +70,9 @@ async function loadPizzas() {
 
             const link = document.createElement("a");
             link.href = `pizza.html?id=${pizza.id}`;
-            link.className = "btn btn-primary";
+            link.className = "btn";
+            link.style.backgroundColor = "#f081b5";
+            link.style.color = "white";
             link.textContent = "View Details →";
 
 
