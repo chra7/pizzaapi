@@ -65,6 +65,10 @@ async function loadPizzas() {
             title.className = "card-title h5";
             title.textContent = pizza.name;
 
+            const count = document.createElement("p");
+            count.className = "card-text text-muted";
+            count.textContent = `${pizza.ingredients.length} ingrédients`;
+
 
 
 
@@ -78,7 +82,7 @@ async function loadPizzas() {
 
 
 
-            body.append(title, link);
+            body.append(title, count, link);
             card.append(image, body);
             column.append(card);
             list.append(column);
